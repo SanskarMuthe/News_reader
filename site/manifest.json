@@ -1,0 +1,18 @@
+{
+  "name": "Daily News Reader",
+  "short_name": "Daily News",
+  "description": "Personal daily news reader with filters, read aloud, AI summaries, and offline saved history.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

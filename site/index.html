@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Daily News Reader</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title">Daily News</h1>
+      <p id="last-updated" class="last-updated" aria-live="polite">Last updated: —</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <!-- Today Screen -->
+    <section id="view-today" class="view active" aria-labelledby="tab-today">
+      <form id="filter-bar" class="filter-bar" aria-label="Filter news">
+        <div class="filter-field">
+          <label for="filter-date">Date</label>
+          <select id="filter-date" name="date">
+            <option value="">Loading dates…</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-source">Newspaper / Source</label>
+          <select id="filter-source" name="source">
+            <option value="">All sources</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-domain">Domain</label>
+          <select id="filter-domain" name="domain">
+            <option value="">All domains</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="btn-reset-filters" class="btn btn-secondary">Clear filters</button>
+          <button type="button" id="btn-listen-all" class="btn btn-primary">Listen to all</button>
+        </div>
+      </form>
+
+      <div id="today-status" class="status-banner" hidden></div>
+      <div id="news-list" class="news-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Saved Screen -->
+    <section id="view-saved" class="view" hidden aria-labelledby="tab-saved">
+      <form id="saved-filter-bar" class="filter-bar" aria-label="Filter saved news">
+        <div class="filter-field">
+          <label for="saved-filter-date">Date</label>
+          <select id="saved-filter-date" name="date">
+            <option value="">All dates</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="saved-filter-source">Newspaper / Source</label>
+          <select id="saved-filter-source" name="source">
+            <option value="">All sources</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="saved-filter-domain">Domain</label>
+          <select id="saved-filter-domain" name="domain">
+            <option value="">All domains</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="btn-saved-reset" class="btn btn-secondary">Clear filters</button>
+        </div>
+      </form>
+
+      <div id="saved-list" class="news-list" aria-live="polite"></div>
+    </section>
+
+    <!-- History Screen -->
+    <section id="view-history" class="view" hidden aria-labelledby="tab-history">
+      <div id="history-list" class="history-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Settings Screen -->
+    <section id="view-settings" class="view" hidden aria-labelledby="tab-settings">
+      <div class="settings-card">
+        <h2>Reading &amp; Display</h2>
+
+        <div class="filter-field">
+          <label for="setting-voice">Voice</label>
+          <select id="setting-voice">
+            <option value="">Default system voice</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="setting-rate">Reading speed</label>
+          <select id="setting-rate">
+            <option value="0.75">0.75x (Slow)</option>
+            <option value="1">1.0x (Normal)</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x (Fast)</option>
+            <option value="1.75">1.75x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="setting-theme">Theme</label>
+          <select id="setting-theme">
+            <option value="system">System default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h2>Supabase Cloud Sync (Optional)</h2>
+        <p class="settings-note">
+          Connect your Supabase project to store Saved items and History in the cloud instead of only on your phone.
+        </p>
+        <div class="filter-field">
+          <label for="sb-url">Supabase Project URL</label>
+          <input type="url" id="sb-url" placeholder="https://your-project.supabase.co" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="sb-anon-key">Supabase Publishable / Anon Key</label>
+          <input type="password" id="sb-anon-key" placeholder="sb_publishable_... or eyJ..." autocomplete="off">
+        </div>
+        <div class="filter-actions">
+          <button type="button" id="btn-sb-save-config" class="btn btn-secondary">Save keys</button>
+        </div>
+
+        <div class="filter-field">
+          <label for="sb-email">Email</label>
+          <input type="email" id="sb-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="filter-field">
+          <label for="sb-password">Password</label>
+          <input type="password" id="sb-password" placeholder="Password" autocomplete="current-password">
+        </div>
+        <div class="filter-actions">
+          <button type="button" id="btn-sb-signin" class="btn btn-primary">Sign in</button>
+          <button type="button" id="btn-sb-signup" class="btn btn-secondary">Sign up</button>
+          <button type="button" id="btn-sb-signout" class="btn btn-danger" hidden>Sign out</button>
+        </div>
+        <p id="sb-status" class="settings-status" aria-live="polite"></p>
+      </div>
+
+      <div class="settings-card">
+        <h2>Backup (Saved &amp; History)</h2>
+        <p class="settings-note">
+          Clearing browser data erases Saved items and History. Export a backup occasionally.
+        </p>
+        <div class="filter-actions">
+          <button type="button" id="btn-export-backup" class="btn btn-primary">Export backup</button>
+          <label class="btn btn-secondary file-btn" for="input-import-backup">
+            Import backup
+            <input type="file" id="input-import-backup" accept="application/json,.json" hidden>
+          </label>
+        </div>
+        <p id="settings-status" class="settings-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Read-Aloud Player Bar -->
+  <div id="player-bar" class="player-bar" hidden role="region" aria-label="Audio player">
+    <div class="player-info">
+      <strong id="player-title" class="player-title">Reading aloud</strong>
+      <span id="player-progress" class="player-progress"></span>
+    </div>
+    <div class="player-controls">
+      <button type="button" id="btn-player-toggle" class="btn btn-primary">Pause</button>
+      <button type="button" id="btn-player-stop" class="btn btn-secondary">Stop</button>
+      <select id="player-rate" class="player-rate" aria-label="Playback speed">
+        <option value="0.75">0.75x</option>
+        <option value="1">1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="1.75">1.75x</option>
+        <option value="2">2x</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Selection Action Bar -->
+  <div id="selection-bar" class="selection-bar" hidden role="region" aria-label="Selected items actions">
+    <span id="selection-count" class="selection-count">0 selected</span>
+    <div class="selection-actions">
+      <button type="button" id="btn-summarise-selected" class="btn btn-primary">Summarise selected</button>
+      <button type="button" id="btn-listen-selected" class="btn btn-secondary">Listen</button>
+      <button type="button" id="btn-clear-selection" class="btn btn-ghost">Clear</button>
+    </div>
+  </div>
+
+  <!-- Summary Modal -->
+  <div id="summary-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="summary-modal-heading">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="summary-modal-heading">AI summary</h2>
+        <button type="button" id="btn-close-summary" class="btn btn-secondary">Close</button>
+      </div>
+      <div id="summary-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" id="tab-today" class="nav-btn active" data-view="today" aria-current="page">Today</button>
+    <button type="button" id="tab-saved" class="nav-btn" data-view="saved">Saved</button>
+    <button type="button" id="tab-history" class="nav-btn" data-view="history">History</button>
+    <button type="button" id="tab-settings" class="nav-btn" data-view="settings">Settings</button>
+  </nav>
+
+  <script src="./filters.js"></script>
+  <script src="./speech.js"></script>
+  <script src="./supabase.js"></script>
+  <script src="./storage.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

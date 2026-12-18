@@ -1,0 +1,63 @@
+# Approved and trusted news sources.
+# Only sources listed here are fetched by the collector.
+# Allowed domains:
+#   India, World, Politics, Finance, Sports, Technology,
+#   Science, Health, Environment, Documentaries
+#
+# Note: WHO (https://www.who.int/news) and DD News (https://ddnews.gov.in/rss-feeds/)
+# were checked and omitted for now because they do not expose a single direct XML RSS feed.
+
+sources:
+  - name: The Hindu - India
+    type: newspaper
+    url: https://www.thehindu.com/news/national/feeder/default.rss
+    default_domain: India
+    keyword_matching: true
+
+  - name: The Hindu - World
+    type: newspaper
+    url: https://www.thehindu.com/news/international/feeder/default.rss
+    default_domain: World
+    keyword_matching: false
+
+  - name: Indian Express - India
+    type: newspaper
+    url: https://indianexpress.com/section/india/feed/
+    default_domain: India
+    keyword_matching: true
+
+  - name: BBC News - World
+    type: channel
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+    default_domain: World
+    keyword_matching: true
+
+  - name: Al Jazeera
+    type: channel
+    url: https://www.aljazeera.com/xml/rss/all.xml
+    default_domain: World
+    keyword_matching: true
+
+  - name: PIB
+    type: report
+    url: https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3
+    default_domain: India
+    keyword_matching: true
+
+  - name: UN News
+    type: report
+    url: https://news.un.org/feed/subscribe/en/news/all/rss.xml
+    default_domain: World
+    keyword_matching: true
+
+  - name: RBI Press Releases
+    type: report
+    url: https://rbi.org.in/pressreleases_rss.xml
+    default_domain: Finance
+    keyword_matching: false
+
+  - name: DW Documentary
+    type: documentary
+    url: https://www.youtube.com/feeds/videos.xml?channel_id=UCW39zufHfsuGgpLviKh297Q
+    default_domain: Documentaries
+    keyword_matching: false
